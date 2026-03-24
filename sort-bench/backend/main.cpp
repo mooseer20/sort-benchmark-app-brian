@@ -79,10 +79,10 @@ void selectionsort (vector <int> &arr) {
                                         auto end = high_resolution_clock::now();
                                         long long quick = duration_cast <microseconds>(end-start).count();
                                         string json = "[";
-                                        json += "{\"name\":\"Selection Sorti\" , \"time\":" + to_string(selection)+ "},";
-                                        json += "{\"name\":\"Bubble sorti\" , \"time\":" +to_string(bubble) + "}, ";
-                                        json+= "{\"name\":\"Insertion sorti\", \"time\":" +to_string(insertion) +"}, ";
-                                        json+= "{\"name\":\"QuickSort sorti\", \"time\":" +to_string(quick) + "}";
+                                        json += "{\"name\":\"Selection Sort\" , \"time\":" + to_string(selection)+ "},";
+                                        json += "{\"name\":\"Bubble sort\" , \"time\":" +to_string(bubble) + "}, ";
+                                        json+= "{\"name\":\"Insertion sort\", \"time\":" +to_string(insertion) +"}, ";
+                                        json+= "{\"name\":\"QuickSort sort\", \"time\":" +to_string(quick) + "}";
                                         json+="]";
                                         res.set_content(json, "application/json");
                                     });
