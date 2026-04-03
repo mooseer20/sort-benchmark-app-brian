@@ -56,8 +56,12 @@ void selectionsort (vector <int> &arr) {
                                         res.set_header("Access-Control-Allow-Headers", "Content-Type");
                                     });
 
-                                    svr.Get("/benchmark" , [] (const Request & , Response &res){
-                                        const int SIZE=2000;
+                                    svr.Get("/benchmark" , [] (const Request & req , Response &res){
+                                         int SIZE=2000;
+                                        if (req.has_param("size")) {
+                                            SIZE = stoi(req.get_param_value("size"));
+                                            if (SIZE <100) SIZE =100;
+                                            if (SIZE>100000) SIZE =100000;}
                                         vector <int> original (SIZE) ; 
                                         for ( int i =0 ;i<SIZE; i++) 
                                         original [i]=rand() %10000;

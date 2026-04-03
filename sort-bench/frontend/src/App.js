@@ -12,9 +12,10 @@ import "./App.css";
 
 function App() {
     const [data, setData] = useState([]);
+    const [size , setSize] = useState(2000);
 
     const runBenchmark = async () => {
-        const res = await fetch("http://localhost:5001/benchmark");
+        const res = await fetch(`http://localhost:5001/benchmark?size=${size}`);
         const result = await res.json();
         setData(result);
     };
@@ -37,11 +38,18 @@ function App() {
                     <p>Compare the speed of different sorting algorithms in real-time.</p>
                 </header>
 
-                <section className="controls-card">
-                    <button className="run-btn" onClick={runBenchmark}>
-                        Run Benchmark
-                    </button>
-                </section>
+                <section className="controls-card" style={{ display: "flex", flexDirection: "column", gap: "12px", alignItems: "flex-start" }}>
+                    <input type = "number"
+                        value ={size}
+                        onChange={(e)=> setSize(e.target.value)}
+                        placeholder="Array chaps"
+                        min = "100"
+                        max="100000"
+                        />
+                        <button   className="run-btn" onClick={runBenchmark}>
+                        RUN BENCHMARK </button>
+                        </section>
+                
 
                 <section className="chart-card">
                     <h3>Sorting Time Results (ms)</h3>
